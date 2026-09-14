@@ -1,0 +1,824 @@
+body {
+  margin: auto;
+  font-family:
+    "Vazirmatn",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  overflow: auto;
+  background: linear-gradient(
+    315deg,
+    #0a0a0d 3%,
+    #17171b 55%,
+    #a9722a 80%,
+    #f0b45c 98%
+  );
+  animation: gradient 15s ease infinite;
+  background-size: 400% 400%;
+  background-attachment: fixed;
+}
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+.wave {
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 180, 92, 0.25),
+    rgba(221, 154, 58, 0.08)
+  );
+  border-radius: 1000% 1000% 0 0;
+  position: fixed;
+  width: 200%;
+  height: 12em;
+  animation: wave 10s -3s linear infinite;
+  transform: translate3d(0, 0, 0);
+  opacity: 0.7;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+}
+.wave:nth-of-type(2) {
+  bottom: -1.25em;
+  animation: wave 18s linear reverse infinite;
+  opacity: 0.5;
+}
+.wave:nth-of-type(3) {
+  bottom: -2.5em;
+  animation: wave 20s -1s reverse infinite;
+  opacity: 0.6;
+}
+@keyframes wave {
+  2% {
+    transform: translateX(1);
+  }
+  25% {
+    transform: translateX(-25%);
+  }
+  50% {
+    transform: translateX(-50%);
+  }
+  75% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(1);
+  }
+}
+
+/* 
+==============
+    form
+==============
+*/
+.login-form {
+  margin-top: 16rem;
+}
+
+.login-form > .container {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex-direction: column;
+  gap: 2rem;
+  width: 30rem;
+  border-radius: 2rem;
+  background: rgba(20, 20, 24, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(212, 164, 65, 0.35);
+}
+.container--login {
+  height: 40rem;
+}
+.login-form > .container::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 130, 0.7),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(240, 180, 92, 0.5);
+}
+.login-form > .container::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 130, 0.7),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(240, 180, 92, 0.5);
+}
+.login-form__container {
+  position: relative;
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4rem;
+  color: var(--text-white);
+  font-family: "bold-font";
+  font-size: 1.8rem;
+}
+.login-form__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  width: 23rem;
+}
+.login-form__group {
+  position: relative;
+  width: 100%;
+}
+.login-form__input {
+  width: 100%;
+  height: 4.8rem;
+
+  box-sizing: border-box;
+
+  padding: 0 3.5rem 0 1.4rem;
+
+  font-family: "reg-font";
+  font-size: 1.05rem;
+  color: var(--text-white);
+
+  direction: rtl;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.018)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+
+  outline: none;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+.login-form__group-svg {
+  position: absolute;
+
+  top: 50%;
+  right: 0.6rem;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+
+  transition:
+    color 0.35s ease,
+    filter 0.35s ease;
+}
+.login-form__password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: auto;
+  left: 1.2rem !important;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  transform: translateY(-50%);
+
+  cursor: pointer;
+
+  transition:
+    color 0.35s ease,
+    filter 0.35s ease;
+}
+.login-form__group:has(.login-form__password-toggle) .login-form__input {
+  padding-left: 3.5rem;
+}
+.login-form__input::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+
+  transition: color 0.3s ease;
+}
+.login-form__input:focus {
+  background: linear-gradient(
+    145deg,
+    rgba(240, 180, 92, 0.055),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  border-color: rgba(240, 180, 92, 0.65);
+
+  box-shadow:
+    0 0 0 3px rgba(240, 180, 92, 0.055),
+    0 0 25px rgba(240, 180, 92, 0.1),
+    inset 0 1px 0 rgba(255, 220, 150, 0.08);
+
+  transform: translateY(-1px);
+}
+.login-form__input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.login-form__group:focus-within > svg:not(.login-form__password-toggle) {
+  color: rgba(240, 180, 92, 0.85);
+
+  filter: drop-shadow(0 0 6px rgba(240, 180, 92, 0.25));
+}
+
+/* 
+==================
+    footer-form
+==================
+*/
+
+.login-form__btn {
+  width: 23rem;
+
+  position: relative;
+
+  width: 100%;
+
+  height: 4.4rem;
+
+  margin-top: -1rem;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 1rem;
+
+  cursor: pointer;
+
+  font-family: "bold-font";
+
+  font-size: 1.25rem;
+
+  color: #16120b;
+
+  background: linear-gradient(
+    135deg,
+    #ffe19a 0%,
+    #f7c55d 30%,
+    #df9d32 70%,
+    #b96f12 100%
+  );
+
+  box-shadow:
+    0 10px 30px rgba(224, 155, 45, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(128, 70, 5, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  margin-bottom: 6rem;
+}
+.login-form__btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: -20%;
+  left: -100%;
+
+  width: 65%;
+  height: 140%;
+
+  transform: skewX(-22deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+
+  animation: buttonShine 4s ease-in-out infinite;
+}
+@keyframes buttonShine {
+  0% {
+    left: -100%;
+  }
+
+  35%,
+  100% {
+    left: 140%;
+  }
+}
+.login-form__btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 15px 40px rgba(224, 155, 45, 0.42),
+    0 0 25px rgba(240, 180, 92, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.login-form__btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.signup-link {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  font-family: "bold-font";
+  color: var(--text-dim);
+}
+.signup {
+  color: var(--gold-base);
+}
+
+.auth-landing__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-bottom: 2rem;
+}
+.auth-landing__footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5rem;
+}
+.auth-landing__backtohome-link {
+  font-family: "bold-font";
+  color: var(--text-white);
+}
+.auth-landing__backtohome-link:hover {
+  color: var(--gold-base);
+}
+
+/* 
+==============
+    errors
+==============
+*/
+
+.login-username__error,
+.login-phone__error,
+.login-email__error,
+.login-password__error {
+  font-family: "reg-font";
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -0.8rem;
+  color: red;
+  transition: all 250ms ease-in-out 0.2s;
+}
+
+body {
+  margin: auto;
+  font-family:
+    "Vazirmatn",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  overflow: auto;
+  background: linear-gradient(
+    315deg,
+    #0a0a0d 3%,
+    #17171b 55%,
+    #a9722a 80%,
+    #f0b45c 98%
+  );
+  animation: gradient 15s ease infinite;
+  background-size: 400% 400%;
+  background-attachment: fixed;
+}
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+.wave {
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 180, 92, 0.25),
+    rgba(221, 154, 58, 0.08)
+  );
+  border-radius: 1000% 1000% 0 0;
+  position: fixed;
+  width: 200%;
+  height: 12em;
+  animation: wave 10s -3s linear infinite;
+  transform: translate3d(0, 0, 0);
+  opacity: 0.7;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+}
+.wave:nth-of-type(2) {
+  bottom: -1.25em;
+  animation: wave 18s linear reverse infinite;
+  opacity: 0.5;
+}
+.wave:nth-of-type(3) {
+  bottom: -2.5em;
+  animation: wave 20s -1s reverse infinite;
+  opacity: 0.6;
+}
+@keyframes wave {
+  2% {
+    transform: translateX(1);
+  }
+  25% {
+    transform: translateX(-25%);
+  }
+  50% {
+    transform: translateX(-50%);
+  }
+  75% {
+    transform: translateX(-25%);
+  }
+  100% {
+    transform: translateX(1);
+  }
+}
+
+/* 
+==============
+    form
+==============
+*/
+.signup-form {
+  margin-top: 16rem;
+}
+
+.signup-form > .container {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex-direction: column;
+  gap: 2rem;
+  width: 30rem;
+  border-radius: 2rem;
+  background: rgba(20, 20, 24, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(212, 164, 65, 0.35);
+}
+.signup-form > .container::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 130, 0.7),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(240, 180, 92, 0.5);
+}
+.signup-form > .container::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 130, 0.7),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(240, 180, 92, 0.5);
+}
+.signup-form__container {
+  position: relative;
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4rem;
+  color: var(--text-white);
+  font-family: "bold-font";
+  font-size: 1.8rem;
+}
+.signup-form__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  width: 23rem;
+}
+.signup-form__group {
+  position: relative;
+  width: 100%;
+}
+.signup-form__input {
+  width: 100%;
+  height: 4.8rem;
+
+  box-sizing: border-box;
+
+  padding: 0 3.5rem 0 1.4rem;
+
+  font-family: "reg-font";
+  font-size: 1.05rem;
+  color: var(--text-white);
+
+  direction: rtl;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.018)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+
+  outline: none;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+.signup-form__group-svg {
+  position: absolute;
+
+  top: 50%;
+  right: 0.6rem;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  transform: translateY(-50%);
+
+  pointer-events: none;
+
+  transition:
+    color 0.35s ease,
+    filter 0.35s ease;
+}
+.signup-form__password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: auto;
+  left: 1.2rem !important;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  transform: translateY(-50%);
+
+  cursor: pointer;
+
+  transition:
+    color 0.35s ease,
+    filter 0.35s ease;
+}
+.signup-form__group:has(.signup-form__password-toggle) .signup-form__input {
+  padding-left: 3.5rem;
+}
+.signup-form__input::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+
+  transition: color 0.3s ease;
+}
+.signup-form__input:focus {
+  background: linear-gradient(
+    145deg,
+    rgba(240, 180, 92, 0.055),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  border-color: rgba(240, 180, 92, 0.65);
+
+  box-shadow:
+    0 0 0 3px rgba(240, 180, 92, 0.055),
+    0 0 25px rgba(240, 180, 92, 0.1),
+    inset 0 1px 0 rgba(255, 220, 150, 0.08);
+
+  transform: translateY(-1px);
+}
+.signup-form__input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.signup-form__group:focus-within > svg:not(.signup-form__password-toggle) {
+  color: rgba(240, 180, 92, 0.85);
+
+  filter: drop-shadow(0 0 6px rgba(240, 180, 92, 0.25));
+}
+
+/* 
+==================
+    footer-form
+==================
+*/
+
+.signup-form__btn {
+  width: 23rem;
+
+  position: relative;
+
+  width: 100%;
+
+  height: 4.4rem;
+
+  margin-top: -1rem;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 1rem;
+
+  cursor: pointer;
+
+  font-family: "bold-font";
+
+  font-size: 1.25rem;
+
+  color: #16120b;
+
+  background: linear-gradient(
+    135deg,
+    #ffe19a 0%,
+    #f7c55d 30%,
+    #df9d32 70%,
+    #b96f12 100%
+  );
+
+  box-shadow:
+    0 10px 30px rgba(224, 155, 45, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(128, 70, 5, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  margin-bottom: 6rem;
+}
+.signup-form__btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: -20%;
+  left: -100%;
+
+  width: 65%;
+  height: 140%;
+
+  transform: skewX(-22deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+
+  animation: buttonShine 4s ease-in-out infinite;
+}
+@keyframes buttonShine {
+  0% {
+    left: -100%;
+  }
+
+  35%,
+  100% {
+    left: 140%;
+  }
+}
+.signup-form__btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 15px 40px rgba(224, 155, 45, 0.42),
+    0 0 25px rgba(240, 180, 92, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.signup-form__btn:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.signup-link {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  font-family: "bold-font";
+  color: var(--text-dim);
+}
+.signup {
+  color: var(--gold-base);
+}
+
+.auth-landing__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-bottom: 2rem;
+}
+.auth-landing__footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5rem;
+}
+.auth-landing__backtohome-link {
+  font-family: "bold-font";
+  color: var(--text-white);
+}
+.auth-landing__backtohome-link:hover {
+  color: var(--gold-base);
+}
+
+/* 
+==============
+    errors
+==============
+*/
+
+.signup-username__error,
+.signup-phone__error,
+.signup-email__error,
+.signup-password__error {
+  font-family: "reg-font";
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -0.8rem;
+  color: red;
+  transition: all 250ms ease-in-out 0.2s;
+}

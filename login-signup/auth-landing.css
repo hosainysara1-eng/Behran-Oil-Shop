@@ -1,0 +1,178 @@
+.auth-landing__bg-img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(50% 0);
+  animation: revealImage 1.2s ease forwards;
+  z-index: -100;
+}
+@keyframes revealImage {
+  from {
+    clip-path: inset(50% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.auth-landing__container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--text-white);
+  font-size: 2rem;
+  margin-top: 10rem;
+  text-align: center;
+  font-family: "bold-font";
+}
+.auth-landing__main-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+}
+.auth-landing__main-login,
+.auth-landing__main-signup {
+  position: relative;
+  isolation: isolate;
+  width: 12rem;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 0.6rem;
+  padding: 0.6rem 1rem;
+  font-family: "bold-font";
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 25px rgba(0, 0, 0, 0.25);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+.auth-landing__footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-bottom: 2rem;
+}
+.auth-landing__footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5rem;
+}
+.auth-landing__backtohome-link {
+  color: var(--text-white);
+}
+.auth-landing__backtohome-link:hover {
+  color: var(--gold-base);
+}
+
+/* =========================================
+   AUTO GOLDEN BORDER RUNNER
+========================================= */
+
+/* SVG لایه‌ی افکت */
+.auth-border-runner {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 5;
+
+  overflow: visible;
+
+  opacity: 0;
+
+  transition: opacity 350ms ease;
+}
+
+/* خود نقطه */
+.auth-border-runner__dot {
+  fill: #fff8dc;
+
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffd166)
+    drop-shadow(0 0 10px #ffae00) drop-shadow(0 0 18px rgba(255, 170, 0, 0.8));
+}
+
+/* دنباله */
+.auth-border-runner__trail {
+  fill: #ffb52e;
+
+  filter: drop-shadow(0 0 3px #ffb52e)
+    drop-shadow(0 0 7px rgba(255, 181, 46, 0.65));
+
+  pointer-events: none;
+}
+
+/* دکمه‌ای که الان نوبتش است */
+.auth-landing__main-login.is-active,
+.auth-landing__main-signup.is-active {
+  transform: scale(1.045);
+
+  border-color: rgba(255, 190, 65, 0.85);
+
+  background: rgba(25, 20, 12, 0.78);
+
+  box-shadow:
+    0 0 0 1px rgba(255, 180, 45, 0.15),
+    0 0 12px rgba(255, 175, 35, 0.22),
+    0 0 28px rgba(255, 160, 20, 0.12),
+    inset 0 0 15px rgba(255, 180, 50, 0.05);
+}
+
+@media (min-width: 576px) {
+  .auth-landing__container {
+    font-size: 4rem;
+  }
+  .auth-landing__main-login,
+  .auth-landing__main-signup {
+    width: 18rem;
+    padding: 1rem 1.4rem;
+  }
+}
+@media (min-width: 768px) {
+  .auth-landing__main-login,
+  .auth-landing__main-signup {
+    width: 24rem;
+    padding: 1rem 2rem;
+  }
+}
+@media (min-width: 1024px) {
+}

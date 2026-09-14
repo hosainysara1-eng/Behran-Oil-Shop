@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>صفحه محصولات - بهران</title>
+    <link
+      rel="shortcut icon"
+      href="./source/images/favicon.jpg"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/products.css" />
+  </head>
+  <body onload="updateProducts()">
+    <div class="wrapper-mobile">
+      <img
+        class="wrapper-img-mobile"
+        src="./source/images/mobile-product-page-header.png"
+        alt="روغن موتور بهران"
+      />
+    </div>
+    <header class="header">
+      <div class="container">
+        <div class="header__container">
+          <button class="header__hamberger-menu">
+            <img
+              src="./source/svgs/Vector.svg"
+              alt="بهران"
+              class="header__hamberger-menu--img"
+            />
+          </button>
+          <div class="header__logo">
+            <img
+              class="header__logo-img"
+              alt="بهران"
+              src="./source/images/logo.png"
+            />
+            <h1 class="header__logo-text">بهران</h1>
+          </div>
+          <nav class="header__nav" aria-label="منوی اصلی">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="./index.html">خانه</a></li>
+              <li>
+                <a class="header__nav-link" href="./products.html">محصولات</a>
+              </li>
+              <li>
+                <a class="header__nav-link" href="#about">ارتباط با ما</a>
+              </li>
+              <li>
+                <a class="header__nav-link" href="#contact">تماس با ما</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="header__action-btns">
+            <div class="search-actions">
+              <button class="header__search-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="icon icon-tabler icons-tabler-outline icon-tabler-search"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                  <path d="M21 21l-6 -6" />
+                </svg>
+              </button>
+              <input
+                type="text"
+                class="search-input"
+                placeholder="جستجو کنید ..."
+              />
+              <div class="search-results">
+                <div class="search-result-item"></div>
+                <!-- loaded from js -->
+              </div>
+            </div>
+            <button class="header__basket-btn">
+              <img
+                src="./source/svgs/shopping-cart 3.svg"
+                alt="سبد خرید"
+                class="header__basket-img"
+              />
+              <span class="basket-count">+</span>
+            </button>
+            <a href="./login-signup/auth-landing.html" class="login-btn">
+              ورورد | ثبت‌نام
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ? -->
+    <div class="toast-list"></div>
+    <template id="toast-template">
+      <div class="toast-container">
+        <div class="toast-box">
+          <div class="dynamic-line"></div>
+          <div class="toast-text">
+            <h4 class="toast-title"></h4>
+            <h4 class="toast-info"></h4>
+          </div>
+          <button class="toast-close-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </template>
+    <!-- ? -->
+    <div class="hamberger-menu">
+      <div class="hamberger-menu__ovelay">
+        <div class="hamberger-menu__container">
+          <div class="container">
+            <div class="hamberger-menu__header">
+              <div class="menu__header-title">
+                <img
+                  class="menu-header__logo-img"
+                  alt="بهران"
+                  src="./source/images/logo.png"
+                />
+                <div class="menu-header__text-container">
+                  <h1 class="menu-header__title-text">بهران</h1>
+                  <p class="menu-header__subtitle-text">روغن های پیشرفته</p>
+                </div>
+              </div>
+              <button class="menu__header-x-btn">
+                <img src="./source/svgs/x.svg" alt="خروج" />
+              </button>
+            </div>
+            <div class="hamberger-menu__main">
+              <div class="hamberger-menu__list-line"></div>
+
+              <div class="hamberger-menu__item-container">
+                <div class="menu-item__icon-container">
+                  <img
+                    src="./source/svgs/home.svg"
+                    alt="خانه"
+                    class="menu-item__icon"
+                  />
+                  <div class="active-icon__line active"></div>
+                </div>
+                <a href="./index.html" class="hamberger-menu__list-item"
+                  >خانه</a
+                >
+              </div>
+
+              <div class="hamberger-menu__list-line"></div>
+
+              <div class="hamberger-menu__item-container">
+                <div class="menu-item__icon-container">
+                  <img
+                    src="./source/svgs/building-store.svg"
+                    alt="محصولات"
+                    class="menu-item__icon"
+                  />
+                  <div class="active-icon__line"></div>
+                </div>
+                <a href="./products.html" class="hamberger-menu__list-item"
+                  >محصولات</a
+                >
+              </div>
+
+              <div class="hamberger-menu__list-line"></div>
+
+              <div class="hamberger-menu__item-container">
+                <div class="menu-item__icon-container">
+                  <img
+                    src="./source/svgs/users-group.svg"
+                    alt="درباره ما"
+                    class="menu-item__icon"
+                  />
+                  <div class="active-icon__line"></div>
+                </div>
+                <a href="#about" class="hamberger-menu__list-item">درباره ما</a>
+              </div>
+
+              <div class="hamberger-menu__list-line"></div>
+
+              <div class="hamberger-menu__item-container">
+                <div class="menu-item__icon-container">
+                  <img
+                    src="./source/svgs/phone-calling.svg"
+                    alt="تماس با ما"
+                    class="menu-item__icon"
+                  />
+                  <div class="active-icon__line"></div>
+                </div>
+                <a href="#contact" class="hamberger-menu__list-item"
+                  >تماس با ما</a
+                >
+              </div>
+
+              <div class="hamberger-menu__list-line"></div>
+            </div>
+            <a
+              href="./login-signup/auth-landing.html"
+              class="hamberger-menu__login-btn"
+            >
+              <span>ورود</span> / ثبت نام
+            </a>
+            <div class="hamberger-menu__social-media">
+              <a href="#" class="menu-social-media__text">مارا دنبال کنید</a>
+              <div class="social-media__actions">
+                <button class="social-media__insta">
+                  <img
+                    src="./source/svgs/brand-instagram.svg"
+                    alt="بهران اینیستاگرام"
+                  />
+                </button>
+                <button class="social-media__telegram">
+                  <img
+                    src="./source/svgs/brand-telegram.svg"
+                    alt="بهران تلگرام"
+                  />
+                </button>
+                <button class="social-media__whatsapp">
+                  <img
+                    src="./source/svgs/brand-whatsapp.svg"
+                    alt="بهران واتساپ"
+                  />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ? -->
+    <div class="cart-overlay">
+      <div class="cart-modal">
+        <img src="./source/images/gold-line.png" alt="" class="gold-line" />
+        <div class="cart-modal__header">
+          <div class="cart-modal__icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path
+                d="M10 18H16L21 42H47L53 24H20"
+                stroke="#ffff"
+                stroke-width="4.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+
+              <path
+                d="M24 42C21.8 42 20 43.8 20 46C20 48.2 21.8 50 24 50"
+                stroke="#ffff"
+                stroke-width="4.3"
+                stroke-linecap="round"
+              ></path>
+
+              <path
+                d="M43 42C40.8 42 39 43.8 39 46C39 48.2 40.8 50 43 50"
+                stroke="#ffff"
+                stroke-width="4.3"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="cart-modal__title">
+            سبد خرید (<span class="cart-products__num">0</span>)
+          </h3>
+          <button class="cart-modal__X-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="cart-modal__items">
+          <!-- populated from js -->
+        </div>
+        <div class="cart-modal__footer">
+          <div class="cart-footer__prices">
+            <div class="cart-footer__price-line"></div>
+            <div class="cart-products__price">
+              <p class="cart-price__text">جمع قیمت کالاها</p>
+              <p class="cart-price__num">1,500,000 تومان</p>
+            </div>
+            <div class="cart-footer__price-line"></div>
+            <div class="cart-send-price">
+              <p class="cart-send-price__text">هزینه ارسال</p>
+              <p class="cart-send-price__num">115,000 تومان</p>
+            </div>
+            <div class="cart-footer__price-line"></div>
+            <div class="cart-total__price">
+              <p class="cart-total-price__text">مبلغ قابل پرداخت</p>
+              <p class="cart-total-price__num">1,600,000 تومان</p>
+            </div>
+          </div>
+          <div class="cart-footer__actions">
+            <button class="cart-pay__btn">
+              تسویه حساب
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2.2"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+                />
+              </svg>
+            </button>
+            <button class="cart-back__btn">
+              مشاهده محصولات
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2.2"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ? -->
+    <div class="filter-overlay">
+      <div class="filter-modal">
+        <div class="filter-modal__header">
+          <h3 class="filter-modal__title">فیلتر ها</h3>
+          <button class="filter-modal__x-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button class="filter-modal__clear-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 7h16" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+            <path d="M9 7V4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+          </svg>
+          حذف همه فیلتر ها
+        </button>
+
+        <div class="filter-modal__body">
+          <!-- دسته بندی ها -->
+          <div
+            class="filter-section filter-section--open"
+            data-section="category"
+          >
+            <button class="filter-section__header">
+              <svg
+                class="filter-section__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 15l6 -6l6 6" />
+              </svg>
+              <span class="filter-section__title">دسته بندی ها</span>
+              <svg
+                class="filter-section__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 4h6v6h-6z" />
+                <path d="M14 4h6v6h-6z" />
+                <path d="M4 14h6v6h-6z" />
+                <path d="M14 14h6v6h-6z" />
+              </svg>
+            </button>
+            <div class="filter-section__content">
+              <div class="filter-chip-grid">
+                <button class="filter-chip" data-category="روغن موتور">
+                  روغن موتور
+                </button>
+                <!-- <button class="filter-chip" data-category="روغن هیدرولیک">
+                  روغن هیدرولیک
+                </button>
+                <button class="filter-chip" data-category="ضد یخ">ضد یخ</button>
+                <button class="filter-chip" data-category="گریس و روانکارها">
+                  گریس و روانکارها
+                </button>
+                <button class="filter-chip" data-category="روغن گیربکس">
+                  روغن گیربکس
+                </button> -->
+                <button class="filter-chip" data-category="روغن چندمنظوره">
+                  روغن چندمنظوره
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- نوع خودرو -->
+          <div class="filter-section" data-section="vehicle">
+            <button class="filter-section__header">
+              <svg
+                class="filter-section__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6l6 -6" />
+              </svg>
+              <span class="filter-section__title">نوع خودرو</span>
+              <svg
+                class="filter-section__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 4h16v3h-16z" />
+                <path d="M6 7l3 13h6l3 -13" />
+              </svg>
+            </button>
+            <div class="filter-section__content">
+              <div class="filter-vehicle-grid">
+                <button class="filter-vehicle-chip" data-vehicle="وانت">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="7" cy="17" r="2" />
+                    <circle cx="17" cy="17" r="2" />
+                    <path
+                      d="M5 17h-2v-4l2 -5h9l4 5h1a2 2 0 0 1 2 2v2h-2m-4 0h-6"
+                    />
+                    <path d="M12 8v4h6" />
+                  </svg>
+                  <span>وانت</span>
+                </button>
+                <button class="filter-vehicle-chip" data-vehicle="کامیون">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="7" cy="18" r="2" />
+                    <circle cx="17" cy="18" r="2" />
+                    <path
+                      d="M3 18v-9a1 1 0 0 1 1 -1h9v10m-6 0h8m4 0h2v-5h-6v-4h4l3 4"
+                    />
+                  </svg>
+                  <span>کامیون</span>
+                </button>
+                <button class="filter-vehicle-chip" data-vehicle="موتور سیکلت">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="5" cy="17" r="2" />
+                    <circle cx="19" cy="17" r="2" />
+                    <path d="M5 17h4l4 -6h4l2 6" />
+                    <path d="M9 11l4 -3h3" />
+                  </svg>
+                  <span>موتور سیکلت</span>
+                </button>
+                <button
+                  class="filter-vehicle-chip filter-vehicle-chip--active"
+                  data-vehicle="سواری"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="7" cy="17" r="2" />
+                    <circle cx="17" cy="17" r="2" />
+                    <path d="M5 17h-2v-6l3 -5h9l4 5v6h-2m-4 0h-6" />
+                    <path d="M6 12h12" />
+                  </svg>
+                  <span>سواری</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- محدوده قیمت -->
+          <div class="filter-section" data-section="price">
+            <button class="filter-section__header">
+              <svg
+                class="filter-section__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6l6 -6" />
+              </svg>
+              <span class="filter-section__title">محدوده قیمت(تومان)</span>
+              <svg
+                class="filter-section__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3"
+                />
+                <path d="M20 12v4h-3a2 2 0 0 1 0 -4h3" />
+                <path d="M4 8v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1 -1v-3" />
+              </svg>
+            </button>
+            <div class="filter-section__content">
+              <div class="filter-price-slider">
+                <div class="filter-price-slider__value">
+                  <span class="filter-price-slider__current">500,000</span>
+                  <span>تومان</span>
+                </div>
+                <input
+                  type="range"
+                  class="filter-price-slider__input"
+                  min="500000"
+                  max="10000000"
+                  step="100000"
+                  value="500000"
+                />
+                <div class="filter-price-slider__labels">
+                  <span class="filter-price-slider__label">500 هزار تومان</span>
+                  <span class="filter-price-slider__label"
+                    >10 میلیون تومان</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-modal__footer">
+          <button class="filter-modal__apply-btn">اعمال فیلتر</button>
+          <button class="filter-modal__reset-btn">بازنشانی فیلترها</button>
+        </div>
+      </div>
+    </div>
+    <!-- ? -->
+    <div class="products__hero">
+      <div class="container">
+        <div class="products-hero__container">
+          <h1 class="products-hero__title">محصولات</h1>
+        </div>
+      </div>
+    </div>
+    <!-- ? -->
+    <main class="products__main">
+      <div class="container">
+        <div class="products-main__container">
+          <div class="products-main__handlers">
+            <div class="products-main__search">
+              <input
+                type="text"
+                name=""
+                id=""
+                class="products__search-input"
+                placeholder="جستجو در محصولات .."
+              />
+              <button class="product-main__search-btn">
+                <svg
+                  width="30"
+                  height="29"
+                  viewBox="0 0 30 29"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.0392 1.41667C13.8115 1.41667 15.4959 1.79917 17.0103 2.48767C16.2795 3.13572 15.7942 4.01572 15.6361 4.97958C13.8145 4.20663 11.7924 4.04104 9.86931 4.50734C7.94622 4.97364 6.2245 6.04703 4.95924 7.56847C3.69397 9.08992 2.95246 10.9785 2.84459 12.9543C2.73671 14.9302 3.26819 16.8883 4.3603 18.5384C5.45241 20.1886 7.04703 21.443 8.90792 22.1159C10.7688 22.7888 12.797 22.8444 14.6919 22.2743C16.5868 21.7043 18.2477 20.539 19.4285 18.9511C20.6093 17.3632 21.2471 15.4371 21.2476 13.4583L21.2405 13.0772C21.9998 13.7572 22.9957 14.161 24.0611 14.1667C23.9202 16.6253 23.0254 18.9808 21.4983 20.9128L26.672 26.0865C26.93 26.3537 27.0728 26.7115 27.0696 27.083C27.0664 27.4544 26.9174 27.8097 26.6547 28.0724C26.3921 28.3351 26.0367 28.4841 25.6653 28.4873C25.2938 28.4905 24.936 28.3477 24.6688 28.0897L19.4951 22.916C17.9871 24.1045 16.2167 24.9151 14.3316 25.2803C12.4465 25.6454 10.5015 25.5545 8.65871 25.015C6.81594 24.4756 5.12888 23.5033 3.73828 22.1793C2.34768 20.8553 1.29386 19.2179 0.664727 17.4038C0.0355989 15.5897 -0.150592 13.6515 0.121687 11.7508C0.393966 9.85007 1.11682 8.04204 2.22994 6.47752C3.34307 4.91299 4.81419 3.63733 6.52057 2.75697C8.22695 1.8766 10.1191 1.41706 12.0392 1.41667ZM12.0392 5.66667C13.3525 5.66667 14.5906 5.9925 15.6772 6.56625C15.8323 7.28224 16.1699 7.94598 16.6572 8.49305C17.1444 9.04013 17.7648 9.45196 18.4581 9.68858L18.9511 9.85717C19.7372 11.3653 20.0082 13.0893 19.7228 14.7659C19.4374 16.4425 18.6112 17.9797 17.3704 19.1428C16.1297 20.306 14.5424 21.0312 12.8509 21.2079C11.1593 21.3845 9.45646 21.0028 8.00214 20.1211C6.54782 19.2394 5.42193 17.9061 4.7963 16.3246C4.17066 14.7431 4.07965 13.0004 4.53714 11.3624C4.99464 9.72433 5.97552 8.28096 7.33009 7.25256C8.68465 6.22415 10.3385 5.66719 12.0392 5.66667ZM24.0809 0C24.3459 -5.90264e-07 24.6056 0.0743438 24.8305 0.214584C25.0554 0.354825 25.2364 0.555337 25.3531 0.793333L25.4211 0.959083L25.6052 1.49458C25.7996 2.06434 26.1128 2.58631 26.5241 3.02592C26.9353 3.46553 27.4353 3.81275 27.9909 4.04458L28.253 4.14375L28.7885 4.3265C29.0537 4.41697 29.2861 4.58405 29.4563 4.8066C29.6265 5.02916 29.7269 5.29719 29.7448 5.57682C29.7627 5.85644 29.6973 6.13509 29.5568 6.37752C29.4163 6.61996 29.2071 6.8153 28.9556 6.93883L28.7885 7.00683L28.253 7.191C27.6832 7.38537 27.1612 7.69856 26.7216 8.10984C26.282 8.52112 25.9348 9.0211 25.703 9.57667L25.6038 9.83875L25.4211 10.3742C25.3304 10.6394 25.1632 10.8716 24.9406 11.0417C24.7179 11.2118 24.4499 11.3121 24.1703 11.3298C23.8907 11.3476 23.6121 11.282 23.3697 11.1414C23.1274 11.0008 22.9321 10.7915 22.8087 10.54L22.7407 10.3742L22.5566 9.83875C22.3622 9.26899 22.049 8.74702 21.6377 8.30741C21.2264 7.86781 20.7265 7.52059 20.1709 7.28875L19.9088 7.18958L19.3733 7.00683C19.1081 6.91636 18.8757 6.74928 18.7055 6.52673C18.5353 6.30417 18.4349 6.03614 18.417 5.75652C18.3991 5.47689 18.4645 5.19825 18.605 4.95581C18.7454 4.71337 18.9546 4.51803 19.2061 4.3945L19.3733 4.3265L19.9088 4.14233C20.4786 3.94796 21.0005 3.63477 21.4401 3.22349C21.8798 2.81221 22.227 2.31224 22.4588 1.75667L22.558 1.49458L22.7407 0.959083C22.8362 0.679415 23.0167 0.436595 23.257 0.264618C23.4973 0.0926418 23.7854 0.000117905 24.0809 0Z"
+                    fill="url(#paint0_linear_196_81)"
+                  />
+                  <defs>
+                    <linearGradient
+                      id="paint0_linear_196_81"
+                      x1="14.8739"
+                      y1="0"
+                      x2="14.8739"
+                      y2="28.4873"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#F0B45C" />
+                      <stop offset="1" stop-color="#A9722A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </button>
+            </div>
+            <div class="products-main__filters">
+              <button class="products__show-all--btn">همه محصولات</button>
+              <button class="products__filter-modal--btn">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M21.25 12H8.895M4.534 12H2.75M4.534 12C4.534 11.4218 4.76368 10.8673 5.17251 10.4585C5.58134 10.0497 6.13583 9.82001 6.714 9.82001C7.29217 9.82001 7.84666 10.0497 8.25549 10.4585C8.66432 10.8673 8.894 11.4218 8.894 12C8.894 12.5782 8.66432 13.1327 8.25549 13.5415C7.84666 13.9503 7.29217 14.18 6.714 14.18C6.13583 14.18 5.58134 13.9503 5.17251 13.5415C4.76368 13.1327 4.534 12.5782 4.534 12ZM21.25 18.607H15.502M15.502 18.607C15.502 19.1853 15.2718 19.7404 14.8628 20.1494C14.4539 20.5583 13.8993 20.788 13.321 20.788C12.7428 20.788 12.1883 20.5573 11.7795 20.1485C11.3707 19.7397 11.141 19.1852 11.141 18.607M15.502 18.607C15.502 18.0287 15.2718 17.4746 14.8628 17.0657C14.4539 16.6567 13.8993 16.427 13.321 16.427C12.7428 16.427 12.1883 16.6567 11.7795 17.0655C11.3707 17.4743 11.141 18.0288 11.141 18.607M11.141 18.607H2.75M21.25 5.39301H18.145M13.784 5.39301H2.75M13.784 5.39301C13.784 4.81484 14.0137 4.26035 14.4225 3.85152C14.8313 3.44269 15.3858 3.21301 15.964 3.21301C16.2503 3.21301 16.5338 3.2694 16.7983 3.37896C17.0627 3.48851 17.3031 3.64909 17.5055 3.85152C17.7079 4.05395 17.8685 4.29427 17.9781 4.55876C18.0876 4.82325 18.144 5.10673 18.144 5.39301C18.144 5.67929 18.0876 5.96277 17.9781 6.22726C17.8685 6.49175 17.7079 6.73207 17.5055 6.93451C17.3031 7.13694 17.0627 7.29751 16.7983 7.40707C16.5338 7.51663 16.2503 7.57301 15.964 7.57301C15.3858 7.57301 14.8313 7.34333 14.4225 6.93451C14.0137 6.52568 13.784 5.97118 13.784 5.39301Z"
+                    stroke="url(#paint0_linear_196_105)"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                  />
+                  <defs>
+                    <linearGradient
+                      id="paint0_linear_196_105"
+                      x1="12"
+                      y1="3.21301"
+                      x2="12"
+                      y2="20.788"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stop-color="#F0B45C" />
+                      <stop offset="1" stop-color="#A9722A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                فیلتر ها
+              </button>
+            </div>
+          </div>
+          <div class="products-main__categories">
+            <button class="products-category" data-category="روغن موتور">
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 30 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M25 16.25C25.6875 16.25 26.25 15.6875 26.25 15C26.25 14.3125 25.6875 13.75 25 13.75H23.75V6.25H25C25.6875 6.25 26.25 5.6875 26.25 5C26.25 4.3125 25.6875 3.75 25 3.75H5C4.3125 3.75 3.75 4.3125 3.75 5C3.75 5.6875 4.3125 6.25 5 6.25H6.25V13.75H5C4.3125 13.75 3.75 14.3125 3.75 15C3.75 15.6875 4.3125 16.25 5 16.25H6.25V23.75H5C4.3125 23.75 3.75 24.3125 3.75 25C3.75 25.6875 4.3125 26.25 5 26.25H25C25.6875 26.25 26.25 25.6875 26.25 25C26.25 24.3125 25.6875 23.75 25 23.75H23.75V16.25H25ZM15 20C12.925 20 11.25 18.35 11.25 16.3125C11.25 14.6875 11.9 14.225 15 10.625C18.0875 14.2 18.75 14.675 18.75 16.3125C18.75 18.35 17.075 20 15 20Z"
+                  fill="#F3F1EC"
+                />
+              </svg>
+              روغن موتور
+            </button>
+            <button class="products-category" data-category="روغن هیدرولیک">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 24C14.3869 24 16.6761 23.0518 18.364 21.364C20.0518 19.6761 21 17.3869 21 15C21 12.5175 19.317 10.644 17.352 8.457C15.381 6.264 13.125 3.7545 12 0C12 0 3 8.529 3 15C3 17.3869 3.94821 19.6761 5.63604 21.364C7.32387 23.0518 9.61305 24 12 24ZM9.969 6.969L11.031 8.031C10.596 8.466 9.339 9.9975 8.1705 12.336L6.8295 11.664C8.0595 9.2025 9.405 7.5345 9.969 6.969Z"
+                  fill="#F3F1EC"
+                />
+              </svg>
+              روغن هیدرولیک
+            </button>
+            <button class="products-category" data-category="ضد یخ">
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 30 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M13.7501 17.1563L9.62511 19.5313L9.00011 22.9688C8.93761 23.3229 8.77095 23.5992 8.50011 23.7975C8.22928 23.9958 7.91678 24.0633 7.56261 24C7.20845 23.9367 6.93761 23.765 6.75011 23.485C6.56261 23.205 6.50011 22.8871 6.56261 22.5313L6.81261 21.1875L5.87511 21.7188C5.58345 21.8854 5.27095 21.9221 4.93761 21.8288C4.60428 21.7354 4.35428 21.5425 4.18761 21.25C4.02095 20.9575 3.97928 20.6396 4.06261 20.2963C4.14595 19.9529 4.33345 19.6979 4.62511 19.5313L5.56261 19L4.25011 18.5313C3.91678 18.4271 3.6772 18.2188 3.53136 17.9063C3.38553 17.5938 3.37511 17.2708 3.50011 16.9375C3.60428 16.6042 3.81261 16.3696 4.12511 16.2338C4.43761 16.0979 4.76053 16.0825 5.09386 16.1875L8.37511 17.375L12.5001 15L8.37511 12.625L5.09386 13.8125C4.76053 13.9167 4.44261 13.9008 4.14011 13.765C3.83761 13.6292 3.62428 13.395 3.50011 13.0625C3.37595 12.73 3.38636 12.4021 3.53136 12.0788C3.67636 11.7554 3.91595 11.5417 4.25011 11.4375L5.56261 11L4.62511 10.4688C4.33345 10.3021 4.14595 10.0471 4.06261 9.70375C3.97928 9.36042 4.02095 9.0425 4.18761 8.75C4.35428 8.4575 4.60428 8.265 4.93761 8.1725C5.27095 8.08 5.58345 8.11625 5.87511 8.28125L6.81261 8.8125L6.56261 7.46875C6.50011 7.11459 6.56261 6.79709 6.75011 6.51625C6.93761 6.23542 7.20845 6.06334 7.56261 6C7.91678 5.93667 8.22928 6.00459 8.50011 6.20375C8.77095 6.40292 8.93761 6.67875 9.00011 7.03125L9.62511 10.4688L13.7501 12.8438V8.0625L11.0939 5.8125C10.823 5.58334 10.6718 5.30209 10.6401 4.96875C10.6084 4.63542 10.7076 4.33334 10.9376 4.0625C11.1676 3.79167 11.4489 3.64084 11.7814 3.61C12.1139 3.57917 12.4159 3.67792 12.6876 3.90625L13.7501 4.8125V3.75C13.7501 3.39584 13.8701 3.09917 14.1101 2.86C14.3501 2.62084 14.6468 2.50084 15.0001 2.5C15.3534 2.49917 15.6505 2.61917 15.8914 2.86C16.1322 3.10084 16.2518 3.3975 16.2501 3.75V4.8125L17.3126 3.90625C17.5834 3.67709 17.8855 3.57792 18.2189 3.60875C18.5522 3.63959 18.8334 3.79084 19.0626 4.0625C19.2918 4.33417 19.3909 4.63625 19.3601 4.96875C19.3293 5.30125 19.178 5.5825 18.9064 5.8125L16.2501 8.0625V12.8438L20.3751 10.4688L21.0001 7.03125C21.0626 6.67709 21.2293 6.40084 21.5001 6.2025C21.7709 6.00417 22.0834 5.93667 22.4376 6C22.7918 6.06334 23.0626 6.23542 23.2501 6.51625C23.4376 6.79709 23.5001 7.11459 23.4376 7.46875L23.1876 8.8125L24.1251 8.28125C24.4168 8.11459 24.7293 8.07834 25.0626 8.1725C25.3959 8.26667 25.6459 8.45917 25.8126 8.75C25.9793 9.04084 26.0209 9.35875 25.9376 9.70375C25.8543 10.0488 25.6668 10.3038 25.3751 10.4688L24.4376 11L25.7501 11.4688C26.0834 11.5729 26.323 11.7813 26.4689 12.0938C26.6147 12.4063 26.6251 12.7292 26.5001 13.0625C26.3959 13.3958 26.1876 13.6304 25.8751 13.7663C25.5626 13.9021 25.2397 13.9175 24.9064 13.8125L21.6251 12.625L17.5001 15L21.6251 17.375L24.9064 16.1875C25.2397 16.0833 25.5576 16.0992 25.8601 16.235C26.1626 16.3708 26.3759 16.605 26.5001 16.9375C26.6243 17.27 26.6139 17.5983 26.4689 17.9225C26.3239 18.2467 26.0843 18.46 25.7501 18.5625L24.4376 19L25.3751 19.5313C25.6668 19.6979 25.8543 19.9533 25.9376 20.2975C26.0209 20.6417 25.9793 20.9592 25.8126 21.25C25.6459 21.5408 25.3959 21.7338 25.0626 21.8288C24.7293 21.9238 24.4168 21.8871 24.1251 21.7188L23.1876 21.1875L23.4376 22.5313C23.5001 22.8854 23.4376 23.2033 23.2501 23.485C23.0626 23.7667 22.7918 23.9383 22.4376 24C22.0834 24.0617 21.7709 23.9942 21.5001 23.7975C21.2293 23.6008 21.0626 23.3246 21.0001 22.9688L20.3751 19.5313L16.2501 17.1563V21.9375L18.9064 24.1875C19.1772 24.4167 19.3284 24.6979 19.3601 25.0313C19.3918 25.3646 19.2926 25.6667 19.0626 25.9375C18.8326 26.2083 18.5514 26.3596 18.2189 26.3913C17.8864 26.4229 17.5843 26.3238 17.3126 26.0938L16.2501 25.1875V26.25C16.2501 26.6042 16.1301 26.9013 15.8901 27.1413C15.6501 27.3813 15.3534 27.5008 15.0001 27.5C14.6468 27.4992 14.3501 27.3792 14.1101 27.14C13.8701 26.9008 13.7501 26.6042 13.7501 26.25V25.1875L12.6876 26.0938C12.4168 26.3229 12.1147 26.4221 11.7814 26.3913C11.448 26.3604 11.1668 26.2092 10.9376 25.9375C10.7084 25.6658 10.6093 25.3638 10.6401 25.0313C10.6709 24.6988 10.8222 24.4175 11.0939 24.1875L13.7501 21.9375V17.1563Z"
+                  fill="#F3F1EC"
+                />
+              </svg>
+              ضد یخ
+            </button>
+            <button class="products-category" data-category="روغن چندمنظوره">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 26 26"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.564 6.09555L10.1112 11.05V6.86833C10.1108 6.73166 10.1491 6.59766 10.2217 6.4819C10.2944 6.36615 10.3984 6.27338 10.5217 6.21439C10.645 6.1554 10.7825 6.13259 10.9182 6.14863C11.0539 6.16467 11.1823 6.21889 11.2884 6.30499L15.8384 10.1111H18.7779V2.93221L23.1112 1.95721V10.1111H24.5557V22.3889C24.5557 22.5804 24.4796 22.7641 24.3441 22.8996C24.2087 23.035 24.025 23.1111 23.8334 23.1111H2.16677C1.97523 23.1111 1.79153 23.035 1.65609 22.8996C1.52064 22.7641 1.44455 22.5804 1.44455 22.3889V6.69499C1.44522 6.56493 1.481 6.43747 1.54811 6.32606C1.61522 6.21465 1.71117 6.12343 1.82583 6.06203C1.94049 6.00063 2.0696 5.97134 2.19953 5.97724C2.32945 5.98314 2.45538 6.02401 2.564 6.09555ZM15.889 20.9444H21.6668V19.5H15.889V20.9444ZM15.889 18.0555H21.6668V16.6111H15.889V18.0555ZM15.889 15.1667H21.6668V13.7222H15.889V15.1667ZM10.1112 20.9444H11.5557V18.7778H10.1112V20.9444ZM10.1112 16.6111H11.5557V14.4444H10.1112V16.6111ZM7.22233 20.9444H8.66678V18.7778H7.22233V20.9444ZM7.22233 16.6111H8.66678V14.4444H7.22233V16.6111ZM4.33344 20.9444H5.77789V18.7778H4.33344V20.9444ZM4.33344 16.6111H5.77789V14.4444H4.33344V16.6111Z"
+                  fill="#F3F1EC"
+                />
+              </svg>
+              روغن چندمنظوره
+            </button>
+          </div>
+          <div class="products-main__list">
+            <h3 class="products-list__title">همه محصولات <span>(24)</span></h3>
+            <div class="products__list">
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">
+                      <em>بهران اولترا رانا</em>
+                    </h4>
+                    <p class="product-card__subtitle">
+                      <strong>روغن موتور</strong> تمام سینتیک
+                    </p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">بهران اولترا رانا</h4>
+                    <p class="product-card__subtitle">روغن موتور تمام سینتیک</p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">بهران اولترا رانا</h4>
+                    <p class="product-card__subtitle">روغن موتور تمام سینتیک</p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">بهران اولترا رانا</h4>
+                    <p class="product-card__subtitle">روغن موتور تمام سینتیک</p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">بهران اولترا رانا</h4>
+                    <p class="product-card__subtitle">روغن موتور تمام سینتیک</p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+              <a href="./product.html" class="product-card">
+                <div class="product-card__details">
+                  <div class="product-card__header">
+                    <h4 class="product-card__title">بهران اولترا رانا</h4>
+                    <p class="product-card__subtitle">روغن موتور تمام سینتیک</p>
+                  </div>
+                  <div class="product-card__body">
+                    <ul class="product-card__features">
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M7.00008 8.16666L9.33341 5.83333M1.94841 11.0833C1.43638 10.1966 1.16679 9.19061 1.16675 8.16662C1.16671 7.14264 1.43622 6.13668 1.94819 5.24986C2.46016 4.36305 3.19656 3.62663 4.08335 3.11462C4.97014 2.60262 5.97609 2.33307 7.00008 2.33307C8.02407 2.33307 9.03002 2.60262 9.91681 3.11462C10.8036 3.62663 11.54 4.36305 12.052 5.24986C12.5639 6.13668 12.8335 7.14264 12.8334 8.16662C12.8334 9.19061 12.5638 10.1966 12.0517 11.0833"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          مناسب خودروهای مدرن و توربو
+                        </span>
+                      </li>
+                      <li class="product-card__feature">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M4.37612 11.3301C5.89395 12.558 8.10654 12.558 9.62379 11.3301C11.141 10.1022 11.5266 8.00043 10.5373 6.34493L7.68479 2.10993C7.43979 1.74535 6.93404 1.64151 6.55545 1.87835C6.46067 1.9383 6.37926 2.01713 6.31629 2.10993L3.46204 6.34493C2.47329 8.00043 2.85829 10.1022 4.37612 11.3301Z"
+                            stroke="#F0B45C"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                        <span class="product-card__feature-text">
+                          عملکرد عالی در سرما و گرما
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="product-card__footer">
+                    <div class="product-card__price-box">
+                      <span class="product-card__price-label">قیمت نهایی</span>
+                      <span class="product-card__price"
+                        >25,000,000 <span>تومان</span></span
+                      >
+                    </div>
+                    <button class="product-card__more-details--btn">
+                      <img src="./source/svgs/product-card-btn.svg" alt="" />
+                    </button>
+                  </div>
+                </div>
+
+                <img
+                  class="product-card__splitter"
+                  src="./source/svgs/Line-product-card.svg"
+                  alt=""
+                />
+                <div class="product-card__img-wrapper">
+                  <div class="product-card__like-status">
+                    <!-- unliked -->
+                    <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-heart-handshake"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"
+                      />
+                      <path
+                        d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25"
+                      />
+                      <path d="M12.5 15.5l2 2" />
+                      <path d="M15 13l2 2" />
+                    </svg>
+                    <!-- liked -->
+                    <!-- <svg
+                      class="product-card__like-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="icon icon-tabler icons-tabler-filled icon-tabler-heart"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M6.979 3.074a6 6 0 0 1 4.988 1.425l.037 .033l.034 -.03a6 6 0 0 1 4.733 -1.44l.246 .036a6 6 0 0 1 3.364 10.008l-.18 .185l-.048 .041l-7.45 7.379a1 1 0 0 1 -1.313 .082l-.094 -.082l-7.493 -7.422a6 6 0 0 1 3.176 -10.215z"
+                      />
+                    </svg> -->
+                  </div>
+
+                  <img
+                    class="product-card__img"
+                    src="./source/images/product-1.png"
+                    alt=""
+                  />
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <button class="product-main__show-more--btn">
+          <img src="./source/svgs/tabler_arrow-down.svg" alt="محصولات بهران" />
+        </button>
+      </div>
+    </main>
+    <!-- ? -->
+    <div class="footer">
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-info">
+            <div class="footer-info__header">
+              <img
+                class="footer__logo"
+                alt="بهران"
+                src="./source/images/logo.png"
+              />
+              <h3 class="footer__title">بهران</h3>
+            </div>
+            <p class="footer-info__subtitle">
+              پیشروترین تولیدکننده روغن موتور در خاورمیانه با بیش از ۵۰ سال
+              تجربه
+            </p>
+            <div class="footer-info__social-media">
+              <a href="#" class="footer-insta">
+                <img
+                  src="./source/svgs/brand-instagram-footer.svg"
+                  alt="اینیستا بهران"
+                />
+              </a>
+              <a href="#" class="footer-telegram">
+                <img
+                  src="./source/svgs/brand-telegram-footer.svg"
+                  alt="تلگرام بهران"
+                />
+              </a>
+              <a href="#" class="footer-whatsapp">
+                <img
+                  src="./source/svgs/brand-whatsapp-footer.svg"
+                  alt="واتساپ بهران"
+                />
+              </a>
+              <a href="#" class="footer-linkdin">
+                <img src="./source/svgs/mdi_linkedin.svg" alt="لینکدین بهران" />
+              </a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div class="footer-products">
+              <h4 class="footer-products__title">محصولات</h4>
+              <a href="#" class="footer-products__item">روغن موتور</a>
+              <a href="#" class="footer-products__item">روغن گیربکس</a>
+              <a href="#" class="footer-products__item">روغن صنعتی</a>
+              <a href="#" class="footer-products__item">روغن ترمز</a>
+            </div>
+            <div class="footer-services">
+              <h4 class="footer-services__title">خدمات</h4>
+              <a href="#" class="footer-services__item">درباره ما</a>
+              <a href="#" class="footer-services__item">تماس با ما</a>
+            </div>
+          </div>
+
+          <div class="footer-newsletter">
+            <h4 class="footer-newsletter__title">خبرنامه</h4>
+            <div class="footer-newsletter__group">
+              <input
+                type="text"
+                class="footer-newsletter__input"
+                placeholder="ایمل خود را وارد کنید ..."
+              />
+              <button class="footer-newsletter__btn">
+                <img src="./source/svgs/Vector-fotter.svg" alt="" />
+              </button>
+            </div>
+          </div>
+          <a href="#" class="footer-copy-right"
+            >تمامی حقوق برای شرکت نفت بهران محفوظ است
+            <img src="./source/svgs/copy-right.svg" alt=""
+          /></a>
+        </div>
+      </div>
+    </div>
+    <script src="./assets/js/common.js"></script>
+    <script src="./assets/js/products.js"></script>
+  </body>
+</html>
